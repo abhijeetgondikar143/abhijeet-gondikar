@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Abhijeet Gondikar — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #12121a;
+    --card: #1a1a26;
+    --accent: #00f5c4;
+    --accent2: #7c5cfc;
+    --accent3: #ff6b6b;
+    --text: #e8e8f0;
+    --muted: #7a7a9a;
+    --border: rgba(255,255,255,0.06);
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--accent);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9999;
+    transition: transform 0.1s ease;
+    mix-blend-mode: difference;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1.5px solid var(--accent);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9998;
+    transition: transform 0.25s ease, opacity 0.3s;
+    opacity: 0.5;
+  }
+
+  /* Noise overlay */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 1.2rem 4rem;
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(10,10,15,0.7);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 1.1rem;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none;
+    font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+    transition: color 0.25s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 8rem 4rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(0,245,196,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,245,196,0.04) 1px, transparent 1px);
+    background-size: 50px 50px;
+  }
+  .hero-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+  }
+  .blob1 { width: 500px; height: 500px; background: rgba(124,92,252,0.15); top: -100px; right: -100px; animation: drift 8s ease-in-out infinite alternate; }
+  .blob2 { width: 350px; height: 350px; background: rgba(0,245,196,0.1); bottom: 50px; left: -50px; animation: drift 10s ease-in-out infinite alternate-reverse; }
+  @keyframes drift { from { transform: translate(0,0) scale(1); } to { transform: translate(30px, 20px) scale(1.05); } }
+
+  .hero-content { position: relative; z-index: 1; max-width: 900px; }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 1.5rem;
+    padding: 0.4rem 0.9rem; border: 1px solid rgba(0,245,196,0.3); border-radius: 999px;
+  }
+  .hero-tag::before { content: ''; width: 6px; height: 6px; background: var(--accent); border-radius: 50%; animation: blink 1.4s step-end infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 800; line-height: 1.0;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+  h1 .line2 { color: var(--accent); }
+
+  .hero-sub {
+    font-size: 0.9rem; color: var(--muted);
+    line-height: 1.8; max-width: 520px;
+    margin-bottom: 2.5rem;
+  }
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+  }
+  .btn {
+    padding: 0.8rem 1.8rem; border-radius: 6px;
+    font-family: 'DM Mono', monospace; font-size: 0.78rem; letter-spacing: 0.08em;
+    text-transform: uppercase; text-decoration: none;
+    cursor: pointer; transition: all 0.25s; border: none;
+  }
+  .btn-primary {
+    background: var(--accent); color: #0a0a0f; font-weight: 500;
+  }
+  .btn-primary:hover { background: #00ddb0; box-shadow: 0 0 30px rgba(0,245,196,0.4); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent; color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+  /* SECTIONS */
+  section { padding: 6rem 4rem; position: relative; }
+  .section-label {
+    font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 0.75rem;
+  }
+  h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 700; margin-bottom: 3rem;
+    letter-spacing: -0.01em;
+  }
+  .divider {
+    width: 100%; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border) 30%, var(--border) 70%, transparent);
+  }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+  }
+  .about-text p { color: var(--muted); line-height: 2; font-size: 0.88rem; margin-bottom: 1rem; }
+  .about-text p strong { color: var(--text); }
+  .info-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px; padding: 2rem;
+  }
+  .info-row {
+    display: flex; gap: 1rem; align-items: flex-start;
+    padding: 0.9rem 0; border-bottom: 1px solid var(--border);
+  }
+  .info-row:last-child { border-bottom: none; }
+  .info-icon { font-size: 1rem; width: 24px; flex-shrink: 0; margin-top: 2px; }
+  .info-label { font-size: 0.65rem; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.2rem; }
+  .info-val { font-size: 0.82rem; color: var(--text); }
+  .info-val a { color: var(--accent); text-decoration: none; }
+  .info-val a:hover { text-decoration: underline; }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.2rem;
+  }
+  .skill-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.5rem;
+    transition: border-color 0.3s, transform 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .skill-card::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(0,245,196,0.05), transparent);
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .skill-card:hover { border-color: rgba(0,245,196,0.4); transform: translateY(-4px); }
+  .skill-card:hover::before { opacity: 1; }
+  .skill-icon { font-size: 1.8rem; margin-bottom: 0.75rem; }
+  .skill-name {
+    font-family: 'Syne', sans-serif; font-weight: 700;
+    font-size: 1rem; margin-bottom: 0.3rem;
+  }
+  .skill-level { font-size: 0.72rem; color: var(--muted); }
+  .skill-bar { height: 3px; background: var(--surface); border-radius: 2px; margin-top: 0.75rem; overflow: hidden; }
+  .skill-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 2px; animation: fillIn 1.5s ease forwards; }
+  @keyframes fillIn { from { width: 0; } }
+
+  /* ACHIEVEMENTS */
+  .achievements-list { display: flex; flex-direction: column; gap: 1.2rem; }
+  .achievement-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.8rem;
+    display: flex; gap: 1.5rem; align-items: flex-start;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .achievement-card:hover { border-color: rgba(124,92,252,0.5); transform: translateX(6px); }
+  .achievement-icon {
+    width: 50px; height: 50px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--accent2), var(--accent));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; flex-shrink: 0;
+  }
+  .achievement-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; margin-bottom: 0.3rem; }
+  .achievement-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.7; }
+
+  /* HOBBIES */
+  .hobbies-grid { display: flex; flex-wrap: wrap; gap: 1rem; }
+  .hobby-chip {
+    display: flex; align-items: center; gap: 0.6rem;
+    padding: 0.7rem 1.4rem; border-radius: 999px;
+    background: var(--card); border: 1px solid var(--border);
+    font-size: 0.82rem; letter-spacing: 0.03em;
+    transition: all 0.25s;
+  }
+  .hobby-chip:hover { border-color: var(--accent3); color: var(--accent3); transform: scale(1.05); }
+  .hobby-chip span { font-size: 1.1rem; }
+
+  /* CONTACT */
+  .contact-wrapper {
+    max-width: 600px; margin: 0 auto; text-align: center;
+  }
+  .contact-wrapper p { color: var(--muted); font-size: 0.88rem; line-height: 1.8; margin-bottom: 2rem; }
+  .contact-links { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .contact-link {
+    display: flex; align-items: center; gap: 0.6rem;
+    padding: 0.8rem 1.5rem; border-radius: 8px;
+    background: var(--card); border: 1px solid var(--border);
+    text-decoration: none; color: var(--text); font-size: 0.78rem;
+    transition: all 0.25s; letter-spacing: 0.05em;
+  }
+  .contact-link:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,245,196,0.12); }
+
+  /* FOOTER */
+  footer {
+    padding: 2rem 4rem; text-align: center;
+    border-top: 1px solid var(--border);
+    font-size: 0.72rem; color: var(--muted); letter-spacing: 0.08em;
+  }
+
+  /* ANIMATIONS */
+  .fade-up {
+    opacity: 0; transform: translateY(30px);
+    animation: fadeUp 0.7s ease forwards;
+  }
+  @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.25s; }
+  .delay-3 { animation-delay: 0.4s; }
+  .delay-4 { animation-delay: 0.55s; }
+
+  /* Scroll fade via intersection */
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section, .hero { padding: 4rem 1.5rem; }
+    .about-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav>
+  <div class="nav-logo">AG.</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#hobbies">Hobbies</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-blob blob1"></div>
+  <div class="hero-blob blob2"></div>
+  <div class="hero-content">
+    <div class="hero-tag fade-up">Available for opportunities</div>
+    <h1 class="fade-up delay-1">
+      Hi, I'm<br>
+      <span class="line2">Abhijeet</span><br>Gondikar.
+    </h1>
+    <p class="hero-sub fade-up delay-2">
+      A passionate tech enthusiast from MIT Academy of Engineering, Alandi —
+      skilled in Java &amp; Python, with a love for building, problem-solving, and competing.
+    </p>
+    <div class="hero-cta fade-up delay-3">
+      <a href="#contact" class="btn btn-primary">Get in Touch</a>
+      <a href="#skills" class="btn btn-outline">View Skills</a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-label reveal">// who am i</p>
+  <h2 class="reveal">About Me</h2>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>I'm <strong>Abhijeet Arvind Gondikar</strong>, a driven tech learner currently pursuing my studies at <strong>MIT Academy of Engineering, Alandi</strong>. I've completed my 12th standard and am passionate about software development and competitive problem-solving.</p>
+      <p>My journey in tech has been shaped by curiosity — from writing my first lines of Java to exploring Python for automation and data tasks. I believe in learning by building and competing.</p>
+      <p>When I'm not coding, you'll find me on the sports field, channeling the same energy and team spirit into games that I bring to projects.</p>
+    </div>
+    <div class="info-card reveal">
+      <div class="info-row">
+        <div class="info-icon">👤</div>
+        <div>
+          <div class="info-label">Full Name</div>
+          <div class="info-val">Abhijeet Arvind Gondikar</div>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">🎓</div>
+        <div>
+          <div class="info-label">College</div>
+          <div class="info-val">MIT Academy of Engineering, Alandi</div>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">📚</div>
+        <div>
+          <div class="info-label">Education</div>
+          <div class="info-val">12th Standard Completed</div>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">📞</div>
+        <div>
+          <div class="info-label">Mobile</div>
+          <div class="info-val"><a href="tel:8010066845">+91 80100 66845</a></div>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">✉️</div>
+        <div>
+          <div class="info-label">Email</div>
+          <div class="info-val"><a href="mailto:abhijeetgondikar143@gmail.com">abhijeetgondikar143@gmail.com</a></div>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">📍</div>
+        <div>
+          <div class="info-label">Location</div>
+          <div class="info-val">Maharashtra, India</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-label reveal">// what i know</p>
+  <h2 class="reveal">Technical Skills</h2>
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <div class="skill-icon">☕</div>
+      <div class="skill-name">Java</div>
+      <div class="skill-level">Strong foundation — OOP & logic</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">🐍</div>
+      <div class="skill-name">Python</div>
+      <div class="skill-level">Scripting, automation & more</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">🧠</div>
+      <div class="skill-name">Problem Solving</div>
+      <div class="skill-level">Hackathon-tested mindset</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">🤝</div>
+      <div class="skill-name">Team Collaboration</div>
+      <div class="skill-level">Sports & project teamwork</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <p class="section-label reveal">// milestones</p>
+  <h2 class="reveal">Achievements</h2>
+  <div class="achievements-list">
+    <div class="achievement-card reveal">
+      <div class="achievement-icon">🏆</div>
+      <div>
+        <div class="achievement-title">Hackathon Prize Winner</div>
+        <div class="achievement-desc">Secured a prize at a competitive hackathon — demonstrating the ability to ideate, build, and present solutions under pressure. A testament to creative thinking and technical execution as a team.</div>
+      </div>
+    </div>
+    <div class="achievement-card reveal">
+      <div class="achievement-icon">🎓</div>
+      <div>
+        <div class="achievement-title">12th Standard — Completed</div>
+        <div class="achievement-desc">Successfully completed Higher Secondary education, building a solid academic foundation and transitioning into engineering at MIT Academy of Engineering, Alandi.</div>
+      </div>
+    </div>
+    <div class="achievement-card reveal">
+      <div class="achievement-icon">💻</div>
+      <div>
+        <div class="achievement-title">Multi-Language Proficiency</div>
+        <div class="achievement-desc">Developed strong programming skills in both Java and Python — covering object-oriented programming, data structures, and scripting — applicable to real-world software development.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- HOBBIES -->
+<section id="hobbies">
+  <p class="section-label reveal">// beyond the screen</p>
+  <h2 class="reveal">Hobbies & Interests</h2>
+  <div class="hobbies-grid">
+    <div class="hobby-chip reveal"><span>⚽</span> Football</div>
+    <div class="hobby-chip reveal"><span>🏏</span> Cricket</div>
+    <div class="hobby-chip reveal"><span>🏃</span> Athletics</div>
+    <div class="hobby-chip reveal"><span>🏸</span> Badminton</div>
+    <div class="hobby-chip reveal"><span>🧩</span> Competitive Coding</div>
+    <div class="hobby-chip reveal"><span>🤖</span> Tech Exploration</div>
+    <div class="hobby-chip reveal"><span>📖</span> Self Learning</div>
+    <div class="hobby-chip reveal"><span>🎯</span> Hackathons</div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-wrapper">
+    <p class="section-label reveal">// let's connect</p>
+    <h2 class="reveal">Get In Touch</h2>
+    <p class="reveal">Have a project idea, an opportunity, or just want to say hello? My inbox is always open. I'll get back to you as soon as I can!</p>
+    <div class="contact-links reveal">
+      <a href="mailto:abhijeetgondikar143@gmail.com" class="contact-link">
+        ✉️ &nbsp;Email Me
+      </a>
+      <a href="tel:8010066845" class="contact-link">
+        📞 &nbsp;+91 80100 66845
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Designed & Built by <strong style="color:var(--accent)">Abhijeet Arvind Gondikar</strong> &nbsp;·&nbsp; MIT Academy of Engineering, Alandi</p>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.transform = `translate(${mx - 6}px, ${my - 6}px)`;
+  });
+  function animRing() {
+    rx += (mx - rx - 18) * 0.12;
+    ry += (my - ry - 18) * 0.12;
+    ring.style.transform = `translate(${rx}px, ${ry}px)`;
+    requestAnimationFrame(animRing);
+  }
+  animRing();
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
